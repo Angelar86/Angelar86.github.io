@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Angela's Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0a0a1a;
+    --purple: #6c3fc5;
+    --purple-mid: #8b5cf6;
+    --purple-light: #c4b5fd;
+    --blue: #3b82f6;
+    --blue-light: #93c5fd;
+    --white: #f8f6ff;
+    --muted: #a89ec9;
+    --card-border: rgba(139,92,246,0.25);
+  }
+  body { font-family: 'Inter', sans-serif; background: var(--navy); color: var(--white); overflow-x: hidden; }
+  .stars { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; background: radial-gradient(ellipse at 20% 20%, rgba(108,63,197,0.15) 0%, transparent 50%), radial-gradient(ellipse at 80% 70%, rgba(59,130,246,0.12) 0%, transparent 50%); }
+  .star { position: absolute; background: white; border-radius: 50%; animation: twinkle linear infinite; }
+  @keyframes twinkle { 0%,100%{opacity:.1}50%{opacity:.8} }
+  .wrapper { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
+  nav { position: sticky; top: 0; z-index: 100; background: rgba(10,10,26,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--card-border); padding: 1rem 0; }
+  nav .inner { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+  .nav-logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.1rem; background: linear-gradient(135deg, var(--purple-light), var(--blue-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--white); }
+  .hero { padding: 5rem 0 4rem; text-align: center; }
+  .hero-eyebrow { font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--purple-light); margin-bottom: 1.25rem; font-weight: 500; }
+  .hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 700; line-height: 1.1; margin-bottom: 1.5rem; background: linear-gradient(135deg, #ffffff 0%, var(--purple-light) 50%, var(--blue-light) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero p { font-size: 1.1rem; color: var(--muted); max-width: 520px; margin: 0 auto 2.5rem; line-height: 1.7; }
+  .pill-group { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+  .pill { background: rgba(139,92,246,0.15); border: 1px solid var(--card-border); border-radius: 999px; padding: 0.4rem 1.1rem; font-size: 0.85rem; color: var(--purple-light); }
+  .section-label { text-align: center; margin: 4rem 0 2.5rem; }
+  .section-label span { font-family: 'Space Grotesk', sans-serif; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); position: relative; padding: 0 1rem; }
+  .section-label span::before, .section-label span::after { content: ''; position: absolute; top: 50%; width: 60px; height: 1px; background: var(--card-border); }
+  .section-label span::before { right: 100%; }
+  .section-label span::after { left: 100%; }
+  .projects { display: flex; flex-direction: column; gap: 2.5rem; padding-bottom: 5rem; }
+  .project-card { background: rgba(255,255,255,0.04); border: 1px solid var(--card-border); border-radius: 20px; overflow: hidden; transition: border-color 0.3s, transform 0.3s; }
+  .project-card:hover { border-color: rgba(139,92,246,0.55); transform: translateY(-3px); }
+  .card-header { padding: 1.75rem 2rem 1.5rem; border-bottom: 1px solid var(--card-border); display: flex; align-items: flex-start; gap: 1.25rem; }
+  .card-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; flex-shrink: 0; }
+  .icon-music { background: rgba(139,92,246,0.2); }
+  .icon-decision { background: rgba(59,130,246,0.2); }
+  .icon-game { background: rgba(168,85,247,0.2); }
+  .card-meta { flex: 1; }
+  .card-number { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--purple-light); margin-bottom: 0.3rem; font-weight: 500; }
+  .card-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+  .card-desc { color: var(--muted); font-size: 0.93rem; line-height: 1.6; }
+  .card-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; padding: 1rem 2rem; border-bottom: 1px solid var(--card-border); }
+  .tag { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 999px; padding: 0.25rem 0.75rem; font-size: 0.78rem; color: var(--muted); }
+
+  /* PREVIEW AREA */
+  .card-preview { padding: 1.5rem 2rem 2rem; display: flex; justify-content: center; }
+  .app-preview-link { display: block; text-decoration: none; width: 280px; }
+  .app-preview-link:hover .preview-screen { border-color: rgba(139,92,246,0.6); }
+  .app-preview-link:hover .launch-btn { background: rgba(139,92,246,0.35); }
+  .preview-screen {
+    width: 100%;
+    aspect-ratio: 9/16;
+    border-radius: 16px;
+    border: 1.5px solid var(--card-border);
+    overflow: hidden;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+  .preview-screen svg { width: 100%; height: 100%; display: block; }
+  .launch-btn {
+    margin-top: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: rgba(139,92,246,0.15);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    padding: 0.6rem 1.25rem;
+    color: var(--purple-light);
+    font-size: 0.88rem;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.2s;
+  }
+
+  footer { border-top: 1px solid var(--card-border); padding: 2rem 0; text-align: center; position: relative; z-index: 1; }
+  footer p { color: var(--muted); font-size: 0.85rem; }
+  footer strong { color: var(--purple-light); font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<nav>
+  <div class="inner">
+    <span class="nav-logo">Angela's Portfolio</span>
+    <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrapper">
+  <section class="hero">
+    <p class="hero-eyebrow">AP Computer Science Principles</p>
+    <h1>Apps built with<br/>curiosity &amp; code</h1>
+    <p>Hi, I'm Angela — a student developer who spent this year turning ideas into interactive apps. Here's what I built.</p>
+    <div class="pill-group">
+      <span class="pill">🎵 Music</span>
+      <span class="pill">🎲 Decisions</span>
+      <span class="pill">🎮 Games</span>
+    </div>
+  </section>
+
+  <div class="section-label"><span>My Projects</span></div>
+
+  <section class="projects" id="projects">
+
+    <!-- Project 1: Music Quiz -->
+    <div class="project-card">
+      <div class="card-header">
+        <div class="card-icon icon-music">🎵</div>
+        <div class="card-meta">
+          <p class="card-number">Project 01</p>
+          <h2 class="card-title">Music Quiz</h2>
+          <p class="card-desc">Test your knowledge of music — from genres and artists to iconic songs. How well do you really know your tunes?</p>
+        </div>
+      </div>
+      <div class="card-tags">
+        <span class="tag">Quiz App</span><span class="tag">Music</span><span class="tag">Interactive</span>
+      </div>
+      <div class="card-preview">
+        <a class="app-preview-link" href="https://studio.code.org/projects/applab/eb48f144-e0a7-40a6-a8e2-060cac7b4d4d" target="_blank">
+          <div class="preview-screen">
+            <svg viewBox="0 0 280 498" xmlns="http://www.w3.org/2000/svg">
+              <rect width="280" height="498" fill="#110a2e"/>
+              <!-- background glow -->
+              <ellipse cx="140" cy="200" rx="120" ry="100" fill="rgba(139,92,246,0.12)"/>
+              <!-- music note big -->
+              <text x="140" y="160" text-anchor="middle" font-size="72" fill="rgba(196,181,253,0.9)">🎵</text>
+              <!-- title -->
+              <text x="140" y="210" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#f8f6ff">Music Quiz</text>
+              <text x="140" y="232" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#a89ec9">How well do you know your music?</text>
+              <!-- fake question card -->
+              <rect x="24" y="258" width="232" height="72" rx="12" fill="rgba(139,92,246,0.18)" stroke="rgba(139,92,246,0.35)" stroke-width="1"/>
+              <text x="140" y="281" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#a89ec9">Question 1 of 10</text>
+              <text x="140" y="301" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#f8f6ff">Which artist sang "Blinding Lights"?</text>
+              <text x="140" y="319" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#a89ec9">Tap an answer below</text>
+              <!-- fake answer buttons -->
+              <rect x="24" y="344" width="108" height="36" rx="10" fill="rgba(139,92,246,0.2)" stroke="rgba(139,92,246,0.3)" stroke-width="1"/>
+              <text x="78" y="367" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#c4b5fd">The Weeknd</text>
+              <rect x="148" y="344" width="108" height="36" rx="10" fill="rgba(59,130,246,0.15)" stroke="rgba(59,130,246,0.3)" stroke-width="1"/>
+              <text x="202" y="367" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#93c5fd">Drake</text>
+              <rect x="24" y="392" width="108" height="36" rx="10" fill="rgba(139,92,246,0.15)" stroke="rgba(139,92,246,0.25)" stroke-width="1"/>
+              <text x="78" y="415" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#c4b5fd">Doja Cat</text>
+              <rect x="148" y="392" width="108" height="36" rx="10" fill="rgba(59,130,246,0.12)" stroke="rgba(59,130,246,0.25)" stroke-width="1"/>
+              <text x="202" y="415" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#93c5fd">Post Malone</text>
+              <!-- score bar -->
+              <text x="140" y="458" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#a89ec9">Score: 0 / 10</text>
+              <rect x="60" y="466" width="160" height="6" rx="3" fill="rgba(255,255,255,0.08)"/>
+              <rect x="60" y="466" width="16" height="6" rx="3" fill="#8b5cf6"/>
+            </svg>
+          </div>
+          <div class="launch-btn">▶ &nbsp; Open App</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Project 2: Decision Maker -->
+    <div class="project-card">
+      <div class="card-header">
+        <div class="card-icon icon-decision">🎲</div>
+        <div class="card-meta">
+          <p class="card-number">Project 02</p>
+          <h2 class="card-title">Name Decision Maker</h2>
+          <p class="card-desc">Can't decide on a name? Enter your options and let the app pick — no more overthinking.</p>
+        </div>
+      </div>
+      <div class="card-tags">
+        <span class="tag">Decision Tool</span><span class="tag">Names</span><span class="tag">Random</span>
+      </div>
+      <div class="card-preview">
+        <a class="app-preview-link" href="https://studio.code.org/projects/applab/84cb20c6-b525-48e8-b327-3fe8084a9dfa" target="_blank">
+          <div class="preview-screen">
+            <svg viewBox="0 0 280 498" xmlns="http://www.w3.org/2000/svg">
+              <rect width="280" height="498" fill="#080f2a"/>
+              <ellipse cx="140" cy="180" rx="130" ry="100" fill="rgba(59,130,246,0.1)"/>
+              <text x="140" y="150" text-anchor="middle" font-size="64" fill="rgba(147,197,253,0.9)">🎲</text>
+              <text x="140" y="198" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="700" fill="#f8f6ff">Name Decision Maker</text>
+              <text x="140" y="218" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#a89ec9">Enter names, get an answer.</text>
+              <!-- input fields -->
+              <rect x="28" y="238" width="224" height="34" rx="9" fill="rgba(255,255,255,0.05)" stroke="rgba(59,130,246,0.3)" stroke-width="1"/>
+              <text x="48" y="260" font-family="sans-serif" font-size="11" fill="#93c5fd">Luna</text>
+              <rect x="28" y="280" width="224" height="34" rx="9" fill="rgba(255,255,255,0.05)" stroke="rgba(59,130,246,0.25)" stroke-width="1"/>
+              <text x="48" y="302" font-family="sans-serif" font-size="11" fill="#93c5fd">Nova</text>
+              <rect x="28" y="322" width="224" height="34" rx="9" fill="rgba(255,255,255,0.05)" stroke="rgba(59,130,246,0.2)" stroke-width="1"/>
+              <text x="48" y="344" font-family="sans-serif" font-size="11" fill="#a89ec9">Add another...</text>
+              <!-- decide button -->
+              <rect x="56" y="372" width="168" height="40" rx="20" fill="rgba(59,130,246,0.75)"/>
+              <text x="140" y="397" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#fff">Decide!</text>
+              <!-- result -->
+              <rect x="28" y="426" width="224" height="52" rx="12" fill="rgba(59,130,246,0.15)" stroke="rgba(59,130,246,0.35)" stroke-width="1"/>
+              <text x="140" y="447" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#93c5fd">The chosen name is...</text>
+              <text x="140" y="468" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#f8f6ff">✨ Luna ✨</text>
+            </svg>
+          </div>
+          <div class="launch-btn">▶ &nbsp; Open App</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Project 3: Game Recommender -->
+    <div class="project-card">
+      <div class="card-header">
+        <div class="card-icon icon-game">🎮</div>
+        <div class="card-meta">
+          <p class="card-number">Project 03</p>
+          <h2 class="card-title">Game Recommender</h2>
+          <p class="card-desc">Not sure what to play next? Answer a few quick questions and get a personalized game recommendation.</p>
+        </div>
+      </div>
+      <div class="card-tags">
+        <span class="tag">Recommender</span><span class="tag">Games</span><span class="tag">Personalized</span>
+      </div>
+      <div class="card-preview">
+        <a class="app-preview-link" href="https://studio.code.org/projects/applab/9be8b248-5180-40e3-839f-d7bdda33b37e" target="_blank">
+          <div class="preview-screen">
+            <svg viewBox="0 0 280 498" xmlns="http://www.w3.org/2000/svg">
+              <rect width="280" height="498" fill="#0d0a20"/>
+              <ellipse cx="140" cy="200" rx="140" ry="110" fill="rgba(168,85,247,0.1)"/>
+              <text x="140" y="150" text-anchor="middle" font-size="64" fill="rgba(216,180,254,0.9)">🎮</text>
+              <text x="140" y="196" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="700" fill="#f8f6ff">Game Recommender</text>
+              <text x="140" y="216" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#a89ec9">Find your next favorite game.</text>
+              <!-- question -->
+              <text x="140" y="248" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#e9d5ff">What kind of game do you like?</text>
+              <!-- genre options -->
+              <rect x="24" y="260" width="100" height="34" rx="10" fill="rgba(168,85,247,0.25)" stroke="rgba(168,85,247,0.5)" stroke-width="1.5"/>
+              <text x="74" y="282" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#e9d5ff">Action</text>
+              <rect x="156" y="260" width="100" height="34" rx="10" fill="rgba(139,92,246,0.15)" stroke="rgba(139,92,246,0.3)" stroke-width="1"/>
+              <text x="206" y="282" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#c4b5fd">Puzzle</text>
+              <rect x="24" y="304" width="100" height="34" rx="10" fill="rgba(139,92,246,0.15)" stroke="rgba(139,92,246,0.25)" stroke-width="1"/>
+              <text x="74" y="326" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#c4b5fd">Adventure</text>
+              <rect x="156" y="304" width="100" height="34" rx="10" fill="rgba(59,130,246,0.15)" stroke="rgba(59,130,246,0.3)" stroke-width="1"/>
+              <text x="206" y="326" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#93c5fd">Sports</text>
+              <!-- result card -->
+              <rect x="24" y="354" width="232" height="90" rx="14" fill="rgba(168,85,247,0.15)" stroke="rgba(168,85,247,0.35)" stroke-width="1"/>
+              <text x="140" y="376" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#a89ec9">We recommend...</text>
+              <text x="140" y="402" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#f8f6ff">🗡️ Hollow Knight</text>
+              <text x="140" y="424" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#c4b5fd">A challenging action-adventure classic</text>
+              <!-- next button -->
+              <rect x="80" y="458" width="120" height="30" rx="15" fill="rgba(168,85,247,0.4)"/>
+              <text x="140" y="478" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#fff">Try Again</text>
+            </svg>
+          </div>
+          <div class="launch-btn">▶ &nbsp; Open App</div>
+        </a>
+      </div>
+    </div>
+
+  </section>
+
+  <section id="about" style="text-align:center; padding: 2rem 0 5rem;">
+    <p style="color: var(--muted); font-size: 0.9rem; max-width: 420px; margin: 0 auto; line-height: 1.7;">
+      Built during AP Computer Science Principles using Code.org's App Lab. Each project represents a different challenge I explored throughout the school year.
+    </p>
+  </section>
+</div>
+
+<footer>
+  <div class="wrapper">
+    <p>Made with 💜 by <strong>Angela</strong> · AP Computer Science Principles</p>
+  </div>
+</footer>
+
+<script>
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `width:${size}px;height:${size}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-duration:${Math.random()*4+2}s;animation-delay:${Math.random()*4}s;`;
+    starsEl.appendChild(s);
+  }
+</script>
+</body>
+</html>
